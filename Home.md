@@ -10,32 +10,81 @@
 [Gem5 official git repository](https://gem5.googlesource.com/public/gem5)
 
 
-How to:
--------------
+## Getting started:
 
-### **Getting started:**
-
-##### Dependences. - Things you'll need that aren't part of gem5 itself. -
+**Dependences.**
+- Things you'll need that aren't part of gem5 itself. 
 1. Hardware
+
+   gem5 is largely agnostic about the hardware it runs on. However, there are several considerations to keep in mind when running gem5:
+
+   - A **64-bit** platform is strongly preferred over a 32-bit platform. 
+   - gem5's ISA support involves some very large auto-generated C++ files, which can require up to 1GB for g++ to compile.
+   - Ideally you should choose a host with the same endianness as the ISA you will be simulating. 
+
 2. Operating System
+
+   gem5 runs best on **Linux** and Unix. Most developers, and the current regression system, use Linux, so this platform has the best support. 
+
 3. External tools and required versions
 
-##### System prerequisites - Things you need to be ready in your host. -
+   - g++ version 4.8 or newer or clang version 3.1 or newer.
+   - Python, version 2.6 - 2.7 (it doesn't support Python 3.X).
+   - SCons, version 0.98.1 or newer.
+   - zlib, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
+   - m4, the macro processor.
 
-KVM
-Sudo
-debootstrap
-git
+**System prerequisites**
+- Things you need to be ready in your host. 
 
-##### Build System - How to run or modify gem5's build system. -
+1. KVM
+2. sudo
+3. debootstrap
+4. git
 
-##### Full system disk image - Setting up the disk image and benchmark applications -
-
+**Get gem5-NoSQL.**
+- Download our version of gem5 from gitHUB.
  
+   `git clone https://github.com/abadp/gem5-NoSQL.git`
 
-### **Running gem5:** 
+**Directories.**
+- Description of the main directory hierarchy 
+   - **_atc_scripts_**: disk images generation scripts for run YCSB/Cassandra workloads
+   - _configs_: example simulation configuration scripts
+   - _ext_: less-common external packages needed to build gem5
+   - _src_: source code of the gem5 simulator
+   - _system_: source for some optional system software for simulated systems
+   - _tests_: regression tests
+   - _util_: useful utility programs and files
+   - **_images_**: kernel file and disk images
+   - **_nosql_**: Cassandra and YSCB source (adapted)
+
+## Building System:
+- How to build or modify gem5 system. 
+
+   ```
+   $ cd get5_NoSQL
+   $ scons build/X86/gem5.opt
+   ```
+
+  
+## Buildding the disk image for YCSB/cassandra workload
+- Setting up the disk image and benchmark applications for full system simulation
+
+   ```
+   $ cd gem5_NoSQL
+   $ cd atc_scripts
+   $ vi config.py
+   ```
+ 
+Note: The kernel file is delivered in the images/kernels directory
+
+## Running gem5:
+- How to run YCSB/cassandra workload on gem5's build system 
 
 1. Load
+
 2. Run
+
 
 Enjoy!.
