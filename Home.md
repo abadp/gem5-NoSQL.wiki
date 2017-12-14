@@ -44,7 +44,9 @@
 2. Adicional software
    - sudo. Additionally, (as root) you need configure it to avoid continuous password requests. 
    ```
-   $ vi /etc
+   (root)$ vi /etc/sudores
+      # ...
+      <your username> ALL=(ALL:ALL) NOPASSWD: ALL
    ``` 
    - debootstrap
    - git
@@ -102,39 +104,47 @@
 ## Running gem5:
 - How to run YCSB/cassandra workload on gem5's build system 
 
-1. Load the cassandra DB 
+1. Launch scripts
+In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample files (```script, script-run```), both of them are needed to run gem5 and YCSB/cassandra properly. Check them out and change whatever you consider, according to next:
 
-```
-$ build/X86/gem5.opt 
-      configs/ac/fs_ac.py 
-      --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
-      --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
-      --cpu-type=kvm 
-      --cluster=<number of nodes>
-      --num-cpus=<number on cores per node> 
-      --mem-size=<Main memory per simulated nodo>MB 
-      --sim_quantum=50000000 
-      --ethernet=switch 
-      --script=/absolute/path/to/your/GEM5/atc_scripts/launch_apps/NoSQL/cassandra/script 
-      --checkpoint-at-end
-```
+   ```
+   ./launch_app.sh $num_nodes $app $DB_size $num_threads 
+   ./launch_app-run.sh $num_nodes $app-$DB size-$num threads $app_size
+   ```
 
-2. Run the simulation
+2. Load the cassandra DB 
 
-```
-$ build/X86/gem5.opt 
-      configs/ac/fs_ac.py 
-      --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
-      --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
-      --cpu-type=atomic 
-      --restore-with-cpu=atomic  
-      --cluster=<number of nodes>
-      --num-cpus=<number on cores per node> 
-      --mem-size=<Main memory per simulated nodo>MB 
-      --ethernet=switch 
-      --script=./atc_scripts/launch_apps/NoSQL/cassandra/script-run 
-      -r 1
-```
+   ```
+   $ build/X86/gem5.opt 
+         configs/ac/fs_ac.py 
+         --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+         --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+         --cpu-type=kvm 
+         --cluster=<number of nodes>
+         --num-cpus=<number on cores per node> 
+         --mem-size=<Main memory per simulated nodo>MB 
+         --sim_quantum=50000000 
+         --ethernet=switch 
+         --script=/absolute/path/to/your/GEM5/atc_scripts/launch_apps/NoSQL/cassandra/script 
+         --checkpoint-at-end
+   ```
+
+3. Run the simulation
+
+   ```
+   $ build/X86/gem5.opt 
+         configs/ac/fs_ac.py 
+         --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+         --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+         --cpu-type=atomic 
+         --restore-with-cpu=atomic  
+         --cluster=<number of nodes>
+         --num-cpus=<number on cores per node> 
+         --mem-size=<Main memory per simulated nodo>MB 
+         --ethernet=switch 
+         --script=./atc_scripts/launch_apps/NoSQL/cassandra/script-run 
+        -r 1
+   ```
 
 
 Enjoy!.
