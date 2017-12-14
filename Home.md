@@ -1,18 +1,41 @@
-# Gem5 NoSQL [(CE Group - UC)](http://www.ce.unican.es)
+# **Gem5 _NoSQL_** [(CE Group - UC)](http://www.ce.unican.es)
 >The gem5 Simulator, adapted to run NoSQL YCSB-cassandra workload
 
 - **Version:** XXX 
 
 [Gem5 main page](http://www.gem5.org/Main_Page)
 
-[Gem5 documentation](http://www.gem5.org/Documentation)
+[Gem5 official documentation](http://www.gem5.org/Documentation)
 
-LECTURE NOTES:
+[Gem5 official git repository](https://gem5.googlesource.com/public/gem5)
+
+
+How to:
 -------------
 
-### **Unit 0:**
+### **Getting started:**
 
-Course Presentation [[Slides]](./Slides/mod00.pdf)
+##### Dependences. 
+Things you'll need that aren't part of gem5 itself.
+1. Hardware
+2. Operating System
+3. External tools and required versions
+
+##### System prerequisites
+Things you need to be ready in your system
+
+KVM
+Sudo
+debootstrap
+git
+
+##### Build System
+How to run or modify gem5's build system
+
+##### Full system disk image
+Disk image for operating system and benchmark applications, and how to create it.
+
+ 
 
 ### **Unit 1:** Introduction to Computer Systems Administration: [[Slides]](./Slides/mod01.pdf)
 
@@ -75,7 +98,4 @@ Course Presentation [[Slides]](./Slides/mod00.pdf)
 - **Lab 6:** Monitor and configuration computer sistems advance tool [[pdf]](./Labs/Practica_6.pdf)
 
 
-
-For more information, go to [GUÍA DOCENTE](http://web.unican.es/estudios/documents/Guias/2016/en/G679.pdf)
-
-
+Enjoy!.
