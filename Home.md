@@ -1,6 +1,5 @@
 # **Gem5 _NoSQL_** [(CE Group - UC)](http://www.ce.unican.es)
 >The gem5 Simulator, adapted to run NoSQL YCSB-cassandra workload
-
 - **Version:** 
    - Initial commit from official gem5: a09d5f86ae9653dd787bb9f80acfcb167c6dcbab 
    - Date: Sat Oct 15 15:11:07 2016 -0500
@@ -153,7 +152,8 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
          --script=/absolute/path/to/your/GEM5/atc_scripts/launch_apps/NoSQL/cassandra/script 
          --checkpoint-at-end
    ```
-
+   You can use m5term (```utils/term/```) for connecting to the console of every simulated node and show the running process. 
+  
 3. Run the simulation
 
    ```
