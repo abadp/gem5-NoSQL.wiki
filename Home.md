@@ -34,7 +34,7 @@
 
 3. External tools and required versions
 
-   - **g++ **version 4.8 or newer or clang version 3.1 or newer.
+   - **g++**, version 4.8 or newer or clang version 3.1 or newer.
    - **Python**, version 2.6 - 2.7 (it doesn't support Python 3.X).
    - **SCons**, version 0.98.1 or newer.
    - **zlib**, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
@@ -116,12 +116,13 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
    ./launch_app.sh $num_nodes $app $DB_size $num_threads 
    ./launch_app-run.sh $num_nodes $app $DB_size $num_threads $app_size
    ```
+
    Where:
    - ```$num_nodes```is the number of nodes simulated by gem5.
    - ```$app``` is the identifier or a YCSB workload. It can be from "_a_" to "_f_". Go to [ycsb]() for details.
-   - ```$DB_size```is the cassandra data base size (recordcount) 
+   - ```$DB_size```is the cassandra data base size (recordcount). We recommend to use ```$DB_size=950000``` to create a data base of 1 GB.
    - ```$num_threads``` is the number of client threads. By default, the YCSB Client uses a single worker thread, but additional threads can be specified. This is often done to increase the amount of load offered against the database. We recommend to use ```$num_threads=1``` in any case.
-   - ``` $app_size```is the operations count to be executed. 
+   - ``` $app_size```is the number of operations to be executed by YCSB client (per thread). Typically you will want to use the it to control the amount of offered load.
 
 2. Load the cassandra DB 
 
