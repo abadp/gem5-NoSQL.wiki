@@ -105,13 +105,35 @@
 1. Load the cassandra DB 
 
 ```
-$ 
+$ build/X86/gem5.opt 
+      configs/ac/fs_ac.py 
+      --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+      --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+      --cpu-type=kvm 
+      --cluster=<number of nodes>
+      --num-cpus=<number on cores per node> 
+      --mem-size=<Main memory per simulated nodo>MB 
+      --sim_quantum=50000000 
+      --ethernet=switch 
+      --script=/absolute/path/to/your/GEM5/atc_scripts/launch_apps/NoSQL/cassandra/script 
+      --checkpoint-at-end
 ```
 
 2. Run the simulation
 
 ```
-$
+$ build/X86/gem5.opt 
+      configs/ac/fs_ac.py 
+      --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+      --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+      --cpu-type=atomic 
+      --restore-with-cpu=atomic  
+      --cluster=<number of nodes>
+      --num-cpus=<number on cores per node> 
+      --mem-size=<Main memory per simulated nodo>MB 
+      --ethernet=switch 
+      --script=./atc_scripts/launch_apps/NoSQL/cassandra/script-run 
+      -r 1
 ```
 
 
