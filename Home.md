@@ -56,7 +56,7 @@
    - _system_: source for some optional system software for simulated systems
    - _tests_: regression tests
    - _util_: useful utility programs and files
-   - **_images_**: kernel file and disk images
+   - **_images_**: kernel file (.gz) and disk images
    - **_nosql_**: Cassandra and YSCB source (adapted)
 
 ## Building System:
@@ -77,7 +77,12 @@
    $ vi config.py
    ```
  
-Note: The kernel file is delivered in the images/kernels directory
+Note: The kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
+ 
+   ```
+   $ cd images/kernels
+   $ unzip x86_64-vmlinux-3.18.34_ceconfig.smp.gz
+   ```
 
 ## Running gem5:
 - How to run YCSB/cassandra workload on gem5's build system 
