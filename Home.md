@@ -10,6 +10,8 @@
 [Gem5 official git repository](https://gem5.googlesource.com/public/gem5)
 
 
+***
+
 ## Getting started:
 
 **Dependences.**
@@ -37,11 +39,16 @@
 **System prerequisites**
 - Things you need to be ready in your host. 
 
-1. KVM
-2. sudo
-3. debootstrap
-4. git
-5. gzip
+1. KVM support
+
+2. Adicional software
+   - sudo. Additionally, (as root) you need configure it to avoid continuous password requests. 
+   ```
+   $ vi /etc
+   ``` 
+   - debootstrap
+   - git
+   - gzip
 
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
@@ -95,9 +102,17 @@
 ## Running gem5:
 - How to run YCSB/cassandra workload on gem5's build system 
 
-1. Load
+1. Load the cassandra DB 
 
-2. Run
+```
+$ 
+```
+
+2. Run the simulation
+
+```
+$
+```
 
 
 Enjoy!.
