@@ -1,19 +1,11 @@
-# Gem5 NoSQL [(University of Cantabria)](http://www.unican.es)
->Design and Management of Computer Systems
+# Gem5 NoSQL [(CE Group - UC)](http://www.ce.unican.es)
+>The gem5 Simulator, adapted to run NoSQL YCSB-cassandra workload
 
-- **Code:** G679 
-- **Degree:** Computer Science Degree 
-- **Course:** 4th course 
-- **Instructor:** Jose Angel Herrero Velasco
-- **Lecture:** Tuesday and Wednesday (2017) 
+- **Version:** XXX 
 
-[AIMS for this course](./AIMS.md)
+[Gem5 main page](http://www.gem5.org/Main_Page)
 
-[REQUIREMENTS](./REQUIREMENTS.md)
-
-[BIBLIOGRAPHY](./BIBLIOGRAPHY.md)
-
-[SCHEDULE](./Mngm/schedule_2017.pdf)
+[Gem5 documentation](http://www.gem5.org/Documentation)
 
 LECTURE NOTES:
 -------------
@@ -85,6 +77,5 @@ Course Presentation [[Slides]](./Slides/mod00.pdf)
 
 
 For more information, go to [GUÍA DOCENTE](http://web.unican.es/estudios/documents/Guias/2016/en/G679.pdf)
-
 
 
