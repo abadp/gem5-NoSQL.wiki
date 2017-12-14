@@ -70,7 +70,7 @@ What you need is the kvm (qemu-kvm package) installed in the host.
 
 
 **Get gem5-NoSQL.**
-- Download our version of gem5 from gitHUB.
+- Download our modified version of gem5 from gitHUB.
  
    `$ git clone https://github.com/abadp/gem5-NoSQL.git`
 
@@ -109,9 +109,9 @@ What you need is the kvm (qemu-kvm package) installed in the host.
    $ ./update_disk_img.py 
    ```
  
-   The result of running these commands is 2 files; The first one, a base disk image of debian jessie and a second image with all you need to run YCSB/cassandra workload on gem5.
+   The result of running these commands is two files; The first one, a base disk image of debian jessie (```x86_debian-jessie.img```) and a second image with all you need to run YCSB/cassandra workload on gem5 (```x86_debian_MULTIYCSB-cassandra.img```).
  
-   **Note** the kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
+   **Note** the kernel file is delivered in the images/kernels directory. Due to its size, the file must be compressed, so you need uncompress it before use it with gem5. 
  
    ```
    $ cd images/kernels
