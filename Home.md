@@ -9,6 +9,10 @@
 
 [Gem5 official git repository](https://gem5.googlesource.com/public/gem5)
 
+[YCSB official site](https://github.com/brianfrankcooper/YCSB)
+
+[Apache Cassandra official site](http://cassandra.apache.org)
+
 
 ***
 
@@ -26,31 +30,32 @@
 
 2. Operating System
 
-   gem5 runs best on **Linux** and Unix. Most developers, and the current regression system, use Linux, so this platform has the best support. 
+   gem5 runs best on Linux and Unix. Most developers, and the current regression system, use Linux, so this platform has the best support. From CE grupo, we recommend **Linux 8 (jessie)** or newer. 
 
 3. External tools and required versions
 
-   - g++ version 4.8 or newer or clang version 3.1 or newer.
-   - Python, version 2.6 - 2.7 (it doesn't support Python 3.X).
-   - SCons, version 0.98.1 or newer.
-   - zlib, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
-   - m4, the macro processor.
+   - **g++ **version 4.8 or newer or clang version 3.1 or newer.
+   - **Python**, version 2.6 - 2.7 (it doesn't support Python 3.X).
+   - **SCons**, version 0.98.1 or newer.
+   - **zlib**, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
+   - **m4**, the macro processor.
 
 **System prerequisites**
 - Things you need to be ready in your host. 
 
-1. KVM support
+1. **KVM** support
 
 2. Adicional software
-   - sudo. Additionally, (as root) you need configure it to avoid continuous password requests. 
-   ```
-   (root)$ vi /etc/sudores
-      # ...
-      <your username> ALL=(ALL:ALL) NOPASSWD: ALL
-   ``` 
-   - debootstrap
-   - git
-   - gzip
+   - **sudo**. Additionally, (as root) you need configure it to avoid continuous password requests. 
+
+      ```
+      (root)$ vi /etc/sudores
+                # ...
+                <your username> ALL=(ALL:ALL) NOPASSWD: ALL
+      ``` 
+   - **debootstrap**
+   - **git**
+   - **gzip**
 
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
@@ -109,8 +114,14 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
 
    ```
    ./launch_app.sh $num_nodes $app $DB_size $num_threads 
-   ./launch_app-run.sh $num_nodes $app-$DB size-$num threads $app_size
+   ./launch_app-run.sh $num_nodes $app $DB_size $num_threads $app_size
    ```
+   Where:
+   - ```$num_nodes```is the number of nodes simulated by gem5.
+   - ```$app``` is the identifier or a YCSB workload. It can be from "_a_" to "_f_". Go to [ycsb]() for details.
+   - ```$DB_size```is the cassandra data base size (recordcount) 
+   - ```$num_threads``` is the number of client threads. By default, the YCSB Client uses a single worker thread, but additional threads can be specified. This is often done to increase the amount of load offered against the database. We recommend to use ```$num_threads=1``` in any case.
+   - ``` $app_size```is the operations count to be executed. 
 
 2. Load the cassandra DB 
 
