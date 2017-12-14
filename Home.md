@@ -131,10 +131,10 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
 
    Where:
    - ```$num_nodes```is the number of nodes simulated by gem5.
-   - ```$app``` is the identifier or a YCSB workload. It can be from "_a_" to "_f_". Go to [ycsb]() for details.
-   - ```$DB_size```is the cassandra data base size (recordcount). We recommend to use ```$DB_size=950000``` to create a data base of 1 GB.
-   - ```$num_threads``` is the number of client threads. By default, the YCSB Client uses a single worker thread, but additional threads can be specified. This is often done to increase the amount of load offered against the database. We recommend to use ```$num_threads=1``` in any case.
-   - ``` $app_size```is the number of operations to be executed by YCSB client (per thread). Typically you will want to use the it to control the amount of offered load.
+   - ```$app``` is the identifier or a YCSB workload. It can be from "_a_" to "_f_". Go to [YCSB Core Workloads](https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads) for details.
+   - ```$DB_size```is the number of records to load into the cassandra database initially (default: 0). We recommend to use ```$DB_size=950000``` to create a data base of 1 GB.
+   - ```$num_threads``` is the number of YCSB client threads. By default, the YCSB Client uses a single worker thread, but additional threads can be specified. This is often done to increase the amount of load offered against the database. We recommend to use ```$num_threads=1``` in any case.
+   - ``` $app_size```is the number of operations to perform by YCSB client (for each thread). Typically you will want to use the it to control the amount of offered load.
 
 2. Load the cassandra DB 
 
