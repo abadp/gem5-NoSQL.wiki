@@ -27,20 +27,13 @@
    gem5 is largely agnostic about the hardware it runs on. However, there are several considerations to keep in mind when running gem5:
 
    - A **64-bit** platform is strongly preferred over a 32-bit platform. 
-   - gem5's ISA support involves some very large auto-generated C++ files, which can require up to 1GB for g++ to compile.
+   - gem5's ISA support involves some very large auto-generated C++ files, which can require up to **1 GB** for g++ to compile.
    - Ideally you should choose a host with the same endianness as the ISA you will be simulating. 
 
 2. Operating System
 
    gem5 runs best on Linux and Unix. Most developers, and the current regression system, use Linux, so this platform has the best support. From CE grupo, we recommend **Linux 8 (jessie)** or newer. 
 
-3. External tools and required versions
-
-   - **g++**, version 4.8 or newer or clang version 3.1 or newer.
-   - **Python**, version 2.6 - 2.7 (it doesn't support Python 3.X).
-   - **SCons**, version 0.98.1 or newer.
-   - **zlib**, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
-   - **m4**, the macro processor.
 
 **System prerequisites**
 - Things you need to be ready in your host. 
@@ -56,10 +49,16 @@ What you need is the kvm (qemu-kvm package) installed in the host.
 
     ``` (root)$ usermod -G kvm <username>```
 
+2. External tools and required versions
 
-2. Adicional software
+   - **g++**, version 4.8 or newer or clang version 3.1 or newer.
+   - **Python**, version 2.6 - 2.7 (it doesn't support Python 3.X).
+   - **SCons**, version 0.98.1 or newer.
+   - **zlib**, any recent version. For Debian/Ubuntu, you will need the "zlib-dev" or "zlib1g-dev" package to get the zlib.h header file as well as the library itself.
+   - **m4**, the macro processor.
+
+3. Adicional software
    - **sudo** tool. Additionally, (as root) you need configure it to avoid continuous password requests. 
-
       ```
       (root)$ vi /etc/sudores
                 # ...
@@ -68,6 +67,8 @@ What you need is the kvm (qemu-kvm package) installed in the host.
    - **debootstrap**, version 1.0.67 or newer.
    - **git**, version 2.1.4 or newer.
    - **gzip**, version 1.6-4 or newer.
+
+
 
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
@@ -111,7 +112,7 @@ What you need is the kvm (qemu-kvm package) installed in the host.
  
    The result of running these commands is 2 files; The first one, a base disk image of debian jessie and a second image with all you need to run YCSB/cassandra workload on gem5.
  
-   **Note**: The kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
+   **Note** the kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
  
    ```
    $ cd images/kernels
