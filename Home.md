@@ -18,7 +18,7 @@
 
 ***
 
-## Getting started:
+## Initial steps:
 
 **Dependences.**
 - Things you'll need that aren't part of gem5 itself. 
@@ -47,17 +47,27 @@
 
 1. **KVM** support
 
+   Gem5 speed can be greatly enhanced using virtual machine support. This can be use to boot the system or fast forward the state easily.To enable it you don't meet anything (but the ```/dev/kvm``` must be enabled at compile time).
+What you need is the kvm (qemu-kvm package) installed in the host. 
+
+   ``` (root)$ apt-get install qemu-kvm```
+
+   Also, the admins should enable the access to users via the inclusion in a kvm users group. (who have access to /dev/kvm).
+
+    ``` (root)$ usermod -G kvm <username>```
+
+
 2. Adicional software
-   - **sudo**. Additionally, (as root) you need configure it to avoid continuous password requests. 
+   - **sudo** tool. Additionally, (as root) you need configure it to avoid continuous password requests. 
 
       ```
       (root)$ vi /etc/sudores
                 # ...
                 <your username> ALL=(ALL:ALL) NOPASSWD: ALL
       ``` 
-   - **debootstrap**
-   - **git**
-   - **gzip**
+   - **debootstrap**, version 1.0.67 or newer.
+   - **git**, version 2.1.4 or newer.
+   - **gzip**, version 1.6-4 or newer.
 
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
