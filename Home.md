@@ -1,7 +1,9 @@
 # **Gem5 _NoSQL_** [(CE Group - UC)](http://www.ce.unican.es)
 >The gem5 Simulator, adapted to run NoSQL YCSB-cassandra workload
 
-- **Version:** XXX 
+- **Version:** 
+   - Initial commit from official gem5: a09d5f86ae9653dd787bb9f80acfcb167c6dcbab 
+   - Date: Sat Oct 15 15:11:07 2016 -0500
 
 [Gem5 main page](http://www.gem5.org/Main_Page)
 
