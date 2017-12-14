@@ -109,7 +109,7 @@ What you need is the kvm (qemu-kvm package) installed in the host.
    $ ./update_disk_img.py 
    ```
  
-   The result of running these commands is two files; The first one, a base disk image of debian jessie (```x86_debian-jessie.img```) and a second image with all you need to run YCSB/cassandra workload on gem5 (```x86_debian_MULTIYCSB-cassandra.img```).
+   The result of running these commands is two files; The first one, a base disk image of debian jessie (```x86_debian-jessie.img```) and a second image with all you need to run YCSB/cassandra workload on gem5 (```x86_debian_MULTIYCSB-cassandra```).
  
    **Note** the kernel file is delivered in the images/kernels directory. Due to its size, the file must be compressed, so you need uncompress it before use it with gem5. 
  
@@ -141,15 +141,15 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
    ```
    $ build/X86/gem5.opt 
          configs/ac/fs_ac.py 
-         --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
-         --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+         --kernel=</absolute/path/to/your/GEM5>/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+         --disk-image=</absolute/path/to/your/GEM5>/images/disks/x86_debian_MULTIYCSB-cassandra.img 
          --cpu-type=kvm 
          --cluster=<number of nodes>
          --num-cpus=<number on cores per node> 
          --mem-size=<Main memory per simulated nodo>MB 
          --sim_quantum=50000000 
          --ethernet=switch 
-         --script=/absolute/path/to/your/GEM5/atc_scripts/launch_apps/NoSQL/cassandra/script 
+         --script=</absolute/path/to/your/GEM5>/atc_scripts/launch_apps/NoSQL/cassandra/script 
          --checkpoint-at-end
    ```
    You can use m5term (```utils/term/```) for connecting to the console of every simulated node and show the running process. 
@@ -159,15 +159,15 @@ In the atc_scripts/launch_apps/NoSQL/cassandra directory you have two sample fil
    ```
    $ build/X86/gem5.opt 
          configs/ac/fs_ac.py 
-         --kernel=/absolute/path/to/your/GEM5/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
-         --disk-image=/absolute/path/to/your/GEM5/images/disks/x86_debian_MULTIYCSB-cassandra.img 
+         --kernel=</absolute/path/to/your/GEM5>/images/kernels/x86_64-vmlinux-3.18.34_ceconfig.smp 
+         --disk-image=</absolute/path/to/your/GEM5>/images/disks/x86_debian_MULTIYCSB-cassandra.img 
          --cpu-type=atomic 
          --restore-with-cpu=atomic  
          --cluster=<number of nodes>
          --num-cpus=<number on cores per node> 
          --mem-size=<Main memory per simulated nodo>MB 
          --ethernet=switch 
-         --script=./atc_scripts/launch_apps/NoSQL/cassandra/script-run 
+         --script=</absolute/path/to/your/GEM5>/atc_scripts/launch_apps/NoSQL/cassandra/script-run 
         -r 1
    ```
 
