@@ -41,6 +41,7 @@
 2. sudo
 3. debootstrap
 4. git
+5. gzip
 
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
@@ -63,8 +64,9 @@
 - How to build or modify gem5 system. 
 
    ```
-   $ cd get5_NoSQL
+   $ cd gem5_NoSQL
    $ scons build/X86/gem5.opt
+   <ENTER>
    ```
 
   
@@ -75,13 +77,15 @@
    $ cd gem5_NoSQL
    $ cd atc_scripts
    $ vi config.py
+      # the below line must be changed with your gem5 absolute path
+      gem5_dir = "/absolute/path/to/your/GEM5"
    ```
  
-Note: The kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
+   **Note**: The kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
  
    ```
    $ cd images/kernels
-   $ unzip x86_64-vmlinux-3.18.34_ceconfig.smp.gz
+   $ gzip -d x86_64-vmlinux-3.18.34_ceconfig.smp.gz
    ```
 
 ## Running gem5:
