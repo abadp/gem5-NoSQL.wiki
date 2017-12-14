@@ -46,7 +46,7 @@
 **Get gem5-NoSQL.**
 - Download our version of gem5 from gitHUB.
  
-   `git clone https://github.com/abadp/gem5-NoSQL.git`
+   `$ git clone https://github.com/abadp/gem5-NoSQL.git`
 
 **Directories.**
 - Description of the main directory hierarchy 
@@ -79,7 +79,11 @@
    $ vi config.py
       # the below line must be changed with your gem5 absolute path
       gem5_dir = "/absolute/path/to/your/GEM5"
+   $ ./create_disk_img.py
+   $ ./update_disk_img.py 
    ```
+ 
+   The result of running these commands is 2 files; The first one, a base disk image of debian jessie and a second image with all you need to run YCSB/cassandra workload on gem5.
  
    **Note**: The kernel file is delivered in the images/kernels directory. Due to its size, the file is compressed. So you need uncompress it before use it. 
  
